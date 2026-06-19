@@ -1,0 +1,324 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Footer from '../components/Footer.astro';
+import MobileActions from '../components/MobileActions.astro';
+
+const siteUrl = 'https://kairo-omakase.example.com';
+const restaurant = {
+  name: 'Kairo Omakase Cambodia',
+  slogan: 'Contemporary Japanese Omakase in Phnom Penh',
+  phone: '+855 88 209 0909',
+  phoneHref: 'tel:+855882090909',
+  whatsapp: 'https://wa.me/855882090909',
+  email: 'kairoomakase.kh@gmail.com',
+  address: '#48 Street 306, Boeng Keng Kang, Phnom Penh, Cambodia',
+  instagram: 'https://www.instagram.com/kairoomakase.kh',
+  facebook: 'https://www.facebook.com/profile.php?id=61558671912829'
+};
+
+const dishes = [
+  {
+    name: 'Mako Garei',
+    image: '/images/dish-01.webp',
+    copy: 'A rare seasonal flatfish prepared with the quiet precision of the chef counter.'
+  },
+  {
+    name: 'Managatsuo',
+    image: '/images/dish-02.webp',
+    copy: 'Silken white fish, balanced with restrained seasoning and a clean ocean finish.'
+  },
+  {
+    name: 'Shinko',
+    image: '/images/dish-03.webp',
+    copy: 'An early-season delicacy served as a fleeting expression of summer.'
+  },
+  {
+    name: 'Hamaguri',
+    image: '/images/dish-04.webp',
+    copy: 'Sweet clam layered with warmth, umami, and subtle coastal depth.'
+  },
+  {
+    name: 'Tobiuo',
+    image: '/images/dish-05.webp',
+    copy: 'Flying fish with a bright profile, shaped for a crisp and memorable bite.'
+  },
+  {
+    name: 'Mehikari',
+    image: '/images/dish-06.webp',
+    copy: 'A delicate seasonal find, finished to highlight texture and aroma.'
+  }
+];
+
+const menus = [
+  ['Lunch', 'Chef-led sessions at 12:30PM and 2:30PM, with a lighter omakase rhythm for the afternoon.'],
+  ['Dinner', 'An intimate evening progression with seasonal seafood, warm plates, and focused counter service.'],
+  ['Drinks', 'Cocktails, wine, and refined pairings selected to sit naturally beside Japanese flavours.'],
+  ['Sake', 'Clean, expressive sake options for omakase, sushi, and chef’s plates.']
+];
+
+const gallery = [
+  '/images/gallery-01.webp',
+  '/images/gallery-02.webp',
+  '/images/gallery-03.webp',
+  '/images/gallery-04.webp',
+  '/images/gallery-05.webp',
+  '/images/gallery-06.webp',
+  '/images/gallery-07.webp',
+  '/images/gallery-08.webp'
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: restaurant.name,
+  servesCuisine: ['Japanese', 'Omakase', 'Sushi'],
+  priceRange: '$$',
+  telephone: restaurant.phone,
+  email: restaurant.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '#48 Street 306, Boeng Keng Kang',
+    addressLocality: 'Phnom Penh',
+    addressCountry: 'Cambodia'
+  },
+  url: siteUrl,
+  image: `${siteUrl}/images/og-image.webp`,
+  sameAs: [restaurant.instagram, restaurant.facebook],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '12:30',
+      closes: '14:30'
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '17:30',
+      closes: '21:30'
+    }
+  ],
+  menu: `${siteUrl}/menu.pdf`
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kairo Omakase Cambodia | Contemporary Japanese Dining in Phnom Penh</title>
+    <meta name="description" content="Kairo Omakase Cambodia is a contemporary Japanese omakase restaurant in Phnom Penh, serving seasonal seafood, handcrafted rolls, chef's plates, sake, cocktails, and private dining." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={siteUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kairo Omakase Cambodia" />
+    <meta property="og:description" content="Contemporary Japanese omakase dining in the heart of Phnom Penh." />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:image" content={`${siteUrl}/images/og-image.webp`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kairo Omakase Cambodia" />
+    <meta name="twitter:description" content="Seasonal omakase, sushi, sake, cocktails, and private dining in Phnom Penh." />
+    <meta name="twitter:image" content={`${siteUrl}/images/og-image.webp`} />
+    <link rel="preload" href="/videos/hero.mp4" as="video" type="video/mp4" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <Navigation />
+    <main id="top">
+      <section class="relative min-h-[100svh] overflow-hidden bg-ink">
+        <video
+          class="absolute inset-0 h-full w-full object-cover"
+          src="/videos/hero.mp4"
+          poster="/images/hero-poster.webp"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        ></video>
+        <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,8,8,0.86),rgba(8,8,8,0.48),rgba(8,8,8,0.72))]"></div>
+        <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent"></div>
+        <div class="container-shell relative flex min-h-[100svh] items-end pb-16 pt-32 md:items-center md:pb-0">
+          <div class="max-w-4xl">
+            <p class="eyebrow">Summer at Kairo Omakase</p>
+            <h1 class="mt-5 font-display text-5xl leading-[0.9] text-ivory text-balance md:text-8xl lg:text-9xl">
+              Kairo Omakase Cambodia
+            </h1>
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-ivory/82 md:text-2xl">
+              Contemporary Japanese omakase through an exploration of the ocean, rare seasonal finds, and intimate hospitality in Phnom Penh.
+            </p>
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a class="btn-primary" href={restaurant.phoneHref}>Book Now</a>
+              <a class="btn-secondary" href="#menu">View Menu</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section-pad bg-ink">
+        <div class="container-shell grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+          <div>
+            <SectionHeading
+              eyebrow="About"
+              title="A modern omakase house guided by the season."
+              copy="Kairo Omakase Cambodia brings Japanese dining into a polished Phnom Penh setting, built around sushi, chef’s plates, rare seafood, sake, cocktails, and private dining."
+            />
+            <div class="mt-8 grid grid-cols-2 gap-3 text-xs font-bold uppercase tracking-[0.16em] text-ivory/76 sm:grid-cols-3">
+              {['Japanese dining', 'Sushi', 'Sake', 'Cocktails', 'Chef’s plates', 'Private dining'].map((item) => (
+                <span class="border border-white/10 px-4 py-3 text-center">{item}</span>
+              ))}
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-[0.78fr_1fr]">
+            <div class="media-frame aspect-[4/5]">
+              <img src="/images/chef.webp" alt="Kairo Omakase chef preparing a dish" loading="lazy" />
+            </div>
+            <div class="media-frame aspect-[4/5] sm:mt-16">
+              <img src="/images/about-room.webp" alt="Interior dining room at Kairo Omakase" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="gold-line"></div>
+
+      <section class="section-pad bg-charcoal">
+        <div class="container-shell">
+          <SectionHeading
+            eyebrow="Signature Dishes"
+            title="Rare seasonal finds, served with restraint."
+            copy="This summer menu moves through the ocean with ingredients such as Mako Garei, Managatsuo, Shinko, Hamaguri, Tobiuo, and Mehikari."
+          />
+          <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {dishes.map((dish) => (
+              <article class="group border border-white/10 bg-ink">
+                <div class="aspect-[4/5] overflow-hidden">
+                  <img class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]" src={dish.image} alt={dish.name} loading="lazy" />
+                </div>
+                <div class="p-6">
+                  <h3 class="font-display text-3xl text-ivory">{dish.name}</h3>
+                  <p class="mt-3 text-sm leading-7 text-mist">{dish.copy}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="section-pad bg-ink">
+        <div class="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+          <div>
+            <SectionHeading
+              eyebrow="Menu"
+              title="Omakase courses and à la carte plates."
+              copy="Choose from Solstice, Midsummer, and Royal Blue omakase courses, or settle into handcrafted rolls and chef’s plates from the à la carte menu."
+            />
+            <div class="mt-8 space-y-4 text-ivory/82">
+              <p><span class="text-champagne">Solstice</span> $89++</p>
+              <p><span class="text-champagne">Midsummer</span> $129++</p>
+              <p><span class="text-champagne">Royal Blue</span> $189++</p>
+            </div>
+            <a class="btn-primary mt-8" href="/menu.pdf" download>Download Menu PDF</a>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            {menus.map(([title, copy]) => (
+              <article class="border border-white/10 bg-charcoal p-7">
+                <p class="eyebrow">{title}</p>
+                <p class="mt-4 text-sm leading-7 text-mist">{copy}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden bg-charcoal">
+        <div class="absolute inset-0 opacity-32">
+          <img class="h-full w-full object-cover" src="/images/private-dining.webp" alt="" loading="lazy" />
+        </div>
+        <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,8,8,0.92),rgba(8,8,8,0.7),rgba(8,8,8,0.88))]"></div>
+        <div class="container-shell section-pad relative">
+          <div class="max-w-2xl">
+            <SectionHeading
+              eyebrow="Private Dining / Events"
+              title="A private room for birthdays, business dinners, and intimate gatherings."
+              copy="The private room welcomes 8-10 guests, while the upper floor is suited to elegant group dining and special celebrations."
+            />
+            <a class="btn-secondary mt-8" href={`mailto:${restaurant.email}?subject=Private%20Dining%20Enquiry`}>Enquire Now</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section-pad bg-ink">
+        <div class="container-shell">
+          <SectionHeading
+            eyebrow="Gallery"
+            title="An intimate room, a focused counter, and plates shaped by the sea."
+            align="center"
+          />
+          <div class="mt-12 grid auto-rows-[220px] grid-cols-2 gap-3 md:auto-rows-[260px] md:grid-cols-4">
+            {gallery.map((src, index) => (
+              <div class:list={['media-frame', index === 0 && 'md:col-span-2 md:row-span-2', index === 5 && 'md:col-span-2']}>
+                <img src={src} alt={`Kairo Omakase gallery image ${index + 1}`} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="location" class="section-pad bg-charcoal">
+        <div class="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <SectionHeading
+              eyebrow="Location"
+              title="In the heart of Boeng Keng Kang."
+              copy={restaurant.address}
+            />
+            <div class="mt-8 space-y-4 text-sm leading-7 text-ivory/78">
+              <a class="block hover:text-champagne" href={restaurant.phoneHref}>{restaurant.phone}</a>
+              <a class="block hover:text-champagne" href={restaurant.whatsapp} target="_blank" rel="noreferrer">WhatsApp Reservation</a>
+              <a class="block hover:text-champagne" href={restaurant.instagram} target="_blank" rel="noreferrer">Instagram @kairoomakase.kh</a>
+              <a class="block hover:text-champagne" href={restaurant.facebook} target="_blank" rel="noreferrer">Facebook</a>
+            </div>
+          </div>
+          <div class="media-frame aspect-[4/3]">
+            <iframe
+              class="h-full w-full"
+              title="Kairo Omakase Cambodia map"
+              src="https://maps.google.com/maps?q=Kairo%20Omakase%20Cambodia%20Street%20306%20Phnom%20Penh&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad bg-ink">
+        <div class="container-shell grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-start">
+          <SectionHeading eyebrow="Opening Hours" title="Open every day for lunch and dinner." />
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="border border-white/10 bg-charcoal p-7">
+              <p class="eyebrow">Lunch Session</p>
+              <p class="mt-5 font-display text-4xl text-ivory">12:30PM</p>
+              <p class="mt-2 font-display text-4xl text-ivory">2:30PM</p>
+            </div>
+            <div class="border border-white/10 bg-charcoal p-7">
+              <p class="eyebrow">Dinner Session</p>
+              <p class="mt-5 font-display text-4xl text-ivory">5:30PM</p>
+              <p class="mt-2 font-display text-4xl text-ivory">7:30PM</p>
+            </div>
+            <div class="border border-white/10 bg-charcoal p-7 sm:col-span-2">
+              <p class="eyebrow">Monday to Sunday</p>
+              <p class="mt-5 text-lg text-ivory">We are open everyday. Walk-in à la carte menu: 12PM - 2:30PM.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+    <MobileActions />
+  </body>
+</html>
