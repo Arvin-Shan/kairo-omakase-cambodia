@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kairo-omakase.example.com/sitemap.xml
+Sitemap: https://kairo-omakase-cambodia.workspace-493714.chatgpt-team.site/sitemap.xml

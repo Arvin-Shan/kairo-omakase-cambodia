@@ -133,3 +133,21 @@ a {
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
+
+.lang-select {
+  min-height: 2.6rem;
+  max-width: 5.4rem;
+  border: 1px solid rgba(245, 239, 228, 0.24);
+  border-radius: 0;
+  background: rgba(8, 8, 8, 0.72);
+  color: var(--ivory);
+  padding: 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  outline: none;
+}
+
+.lang-select:focus {
+  border-color: var(--champagne);
+}

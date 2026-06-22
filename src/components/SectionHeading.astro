@@ -1,11 +1,11 @@
 ---
-const { eyebrow, title, copy, align = 'left' } = Astro.props;
+const { eyebrow, title, copy, align = 'left', eyebrowKey, titleKey, copyKey } = Astro.props;
 ---
 
 <div class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center']}>
-  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <h2 class="mt-4 font-display text-4xl leading-[0.95] text-ivory text-balance md:text-6xl">
+  {eyebrow && <p class="eyebrow" data-i18n={eyebrowKey}>{eyebrow}</p>}
+  <h2 class="mt-4 font-display text-4xl leading-[0.95] text-ivory text-balance md:text-6xl" data-i18n={titleKey}>
     {title}
   </h2>
-  {copy && <p class="mt-6 text-base leading-8 text-mist md:text-lg">{copy}</p>}
+  {copy && <p class="mt-6 text-base leading-8 text-mist md:text-lg" data-i18n={copyKey}>{copy}</p>}
 </div>
