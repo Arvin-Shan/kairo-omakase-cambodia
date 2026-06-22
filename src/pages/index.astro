@@ -19,22 +19,24 @@ const restaurant = {
   facebook: 'https://www.facebook.com/profile.php?id=61558671912829'
 };
 
-const menus = [
-  ['menu.lunch.title', 'Lunch', 'menu.lunch.copy', 'Chef-led sessions at 12:30PM and 2:30PM, with a lighter omakase rhythm for the afternoon.'],
-  ['menu.dinner.title', 'Dinner', 'menu.dinner.copy', 'An intimate evening progression with seasonal seafood, warm plates, and focused counter service.'],
-  ['menu.drinks.title', 'Drinks', 'menu.drinks.copy', 'Cocktails, wine, and refined pairings selected to sit naturally beside Japanese flavours.'],
-  ['menu.sake.title', 'Sake', 'menu.sake.copy', 'Clean, expressive sake options for omakase, sushi, and chef’s plates.']
+const menuImages = [
+  { src: '/images/menu-notion-01.webp', alt: 'Kairo Omakase summer menu overview' },
+  { src: '/images/menu-notion-02.webp', alt: 'Kairo Omakase Solstice course menu' },
+  { src: '/images/menu-notion-03.webp', alt: 'Kairo Omakase Midsummer course menu' },
+  { src: '/images/menu-notion-04.webp', alt: 'Kairo Omakase Royal Blue course menu' },
+  { src: '/images/menu-notion-05.webp', alt: 'Kairo Omakase seasonal course menu' }
 ];
 
 const gallery = [
-  '/images/dish-01.webp',
-  '/images/dish-02.webp',
-  '/images/dish-03.webp',
-  '/images/dish-04.webp',
-  '/images/dish-05.webp',
-  '/images/dish-06.webp',
-  '/images/dish-03.webp',
-  '/images/dish-04.webp'
+  '/images/gallery-notion-01.webp',
+  '/images/gallery-notion-02.webp',
+  '/images/gallery-notion-03.webp',
+  '/images/gallery-notion-04.webp',
+  '/images/gallery-notion-05.webp',
+  '/images/gallery-notion-06.webp',
+  '/images/gallery-notion-07.webp',
+  '/images/gallery-notion-08.webp',
+  '/images/gallery-notion-09.webp'
 ];
 
 const translations = {
@@ -54,15 +56,6 @@ const translations = {
     'menu.eyebrow': 'Menu',
     'menu.title': 'Omakase courses and à la carte plates.',
     'menu.copy': 'Choose from Solstice, Midsummer, and Royal Blue omakase courses, or settle into handcrafted rolls and chef’s plates from the à la carte menu.',
-    'menu.open': 'Open Menu',
-    'menu.lunch.title': 'Lunch',
-    'menu.lunch.copy': 'Chef-led sessions at 12:30PM and 2:30PM, with a lighter omakase rhythm for the afternoon.',
-    'menu.dinner.title': 'Dinner',
-    'menu.dinner.copy': 'An intimate evening progression with seasonal seafood, warm plates, and focused counter service.',
-    'menu.drinks.title': 'Drinks',
-    'menu.drinks.copy': 'Cocktails, wine, and refined pairings selected to sit naturally beside Japanese flavours.',
-    'menu.sake.title': 'Sake',
-    'menu.sake.copy': 'Clean, expressive sake options for omakase, sushi, and chef’s plates.',
     'events.eyebrow': 'Private Dining / Events',
     'events.title': 'A private room for birthdays, business dinners, and intimate gatherings.',
     'events.copy': 'The private room welcomes 8-10 guests, while the upper floor is suited to elegant group dining and special celebrations.',
@@ -102,15 +95,6 @@ const translations = {
     'menu.eyebrow': 'ម៉ឺនុយ',
     'menu.title': 'ឈុតអូម៉ាកាសេ និងម្ហូប à la carte។',
     'menu.copy': 'ជ្រើសរើស Solstice, Midsummer និង Royal Blue omakase ឬរីករាយជាមួយរ៉ូលធ្វើដោយដៃ និងម្ហូបពីមេចុងភៅ។',
-    'menu.open': 'បើកម៉ឺនុយ',
-    'menu.lunch.title': 'អាហារថ្ងៃត្រង់',
-    'menu.lunch.copy': 'សម័យអាហារដោយមេចុងភៅនៅម៉ោង 12:30PM និង 2:30PM ជាមួយចង្វាក់អូម៉ាកាសេស្រាលសម្រាប់ពេលរសៀល។',
-    'menu.dinner.title': 'អាហារពេលល្ងាច',
-    'menu.dinner.copy': 'បទពិសោធន៍ពេលល្ងាចជិតស្និទ្ធ ជាមួយអាហារសមុទ្រតាមរដូវ ម្ហូបក្តៅ និងសេវាខោនទ័រមេចុងភៅ។',
-    'menu.drinks.title': 'ភេសជ្ជៈ',
-    'menu.drinks.copy': 'កុកតែល ស្រា និងជម្រើសភេសជ្ជៈប្រណីត ដែលសមស្របជាមួយរសជាតិជប៉ុន។',
-    'menu.sake.title': 'សាកេ',
-    'menu.sake.copy': 'ជម្រើសសាកេស្អាត និងមានអត្តសញ្ញាណ សម្រាប់អូម៉ាកាសេ ស៊ូស៊ី និងម្ហូបពីមេចុងភៅ។',
     'events.eyebrow': 'បន្ទប់ឯកជន / ព្រឹត្តិការណ៍',
     'events.title': 'បន្ទប់ឯកជនសម្រាប់ខួបកំណើត អាហារអាជីវកម្ម និងជួបជុំជិតស្និទ្ធ។',
     'events.copy': 'បន្ទប់ឯកជនទទួលភ្ញៀវ 8-10 នាក់ ខណៈជាន់លើសមស្របសម្រាប់ការជួបជុំ និងពិធីពិសេស។',
@@ -150,15 +134,6 @@ const translations = {
     'menu.eyebrow': 'メニュー',
     'menu.title': 'おまかせコースとアラカルト。',
     'menu.copy': 'Solstice、Midsummer、Royal Blue のおまかせコースに加え、手仕事のロールやシェフズプレートもお楽しみいただけます。',
-    'menu.open': 'メニューを開く',
-    'menu.lunch.title': 'ランチ',
-    'menu.lunch.copy': '12:30PM と 2:30PM のシェフ主導のセッション。午後にふさわしい軽やかなおまかせです。',
-    'menu.dinner.title': 'ディナー',
-    'menu.dinner.copy': '旬の魚介、温かい一皿、集中したカウンターサービスで構成する親密な夜の体験。',
-    'menu.drinks.title': 'ドリンク',
-    'menu.drinks.copy': '日本の味わいに自然に寄り添う、カクテル、ワイン、洗練されたペアリング。',
-    'menu.sake.title': '酒',
-    'menu.sake.copy': 'おまかせ、寿司、シェフズプレートに合わせる、清らかで表情豊かな日本酒。',
     'events.eyebrow': '個室 / イベント',
     'events.title': '誕生日、ビジネス会食、親しい集まりにふさわしい個室。',
     'events.copy': '個室は8〜10名様まで。上階は上質なグループダイニングや特別な祝いの席に適しています。',
@@ -198,15 +173,6 @@ const translations = {
     'menu.eyebrow': '菜單',
     'menu.title': 'Omakase 套餐與單點料理。',
     'menu.copy': '可選 Solstice、Midsummer 與 Royal Blue Omakase 套餐，也可品嚐手作卷物與主廚料理。',
-    'menu.open': '開啟菜單',
-    'menu.lunch.title': '午餐',
-    'menu.lunch.copy': '12:30PM 與 2:30PM 的主廚午餐場次，以較輕盈的節奏呈現 Omakase。',
-    'menu.dinner.title': '晚餐',
-    'menu.dinner.copy': '親密的晚餐體驗，結合時令海鮮、溫熱料理與專注的吧台服務。',
-    'menu.drinks.title': '飲品',
-    'menu.drinks.copy': '雞尾酒、葡萄酒與精緻搭配，與日式風味自然相融。',
-    'menu.sake.title': '清酒',
-    'menu.sake.copy': '乾淨而富表情的清酒選擇，適合搭配 Omakase、壽司與主廚料理。',
     'events.eyebrow': '私人包廂 / 活動',
     'events.title': '適合生日、商務宴請與私人聚會的包廂。',
     'events.copy': '私人包廂可容納 8-10 位賓客，上層空間適合高雅聚餐與特別慶祝。',
@@ -246,15 +212,6 @@ const translations = {
     'menu.eyebrow': '메뉴',
     'menu.title': '오마카세 코스와 아라카르트.',
     'menu.copy': 'Solstice, Midsummer, Royal Blue 오마카세 코스와 함께 수제 롤, 셰프 플레이트를 즐길 수 있습니다.',
-    'menu.open': '메뉴 열기',
-    'menu.lunch.title': '런치',
-    'menu.lunch.copy': '12:30PM, 2:30PM에 진행되는 셰프 주도 세션으로, 오후에 어울리는 가벼운 오마카세 흐름입니다.',
-    'menu.dinner.title': '디너',
-    'menu.dinner.copy': '제철 해산물, 따뜻한 플레이트, 집중도 높은 카운터 서비스로 구성된 친밀한 저녁 경험입니다.',
-    'menu.drinks.title': '드링크',
-    'menu.drinks.copy': '일본의 풍미와 자연스럽게 어울리는 칵테일, 와인, 세련된 페어링을 제공합니다.',
-    'menu.sake.title': '사케',
-    'menu.sake.copy': '오마카세, 스시, 셰프 플레이트에 어울리는 맑고 표현력 있는 사케 셀렉션입니다.',
     'events.eyebrow': '프라이빗 다이닝 / 이벤트',
     'events.title': '생일, 비즈니스 디너, 소규모 모임을 위한 프라이빗 룸.',
     'events.copy': '프라이빗 룸은 8-10명을 수용하며, 위층 공간은 품격 있는 단체 식사와 특별한 기념일에 적합합니다.',
@@ -401,8 +358,8 @@ const schema = {
       <div class="gold-line"></div>
 
       <section id="menu" class="section-pad bg-ink">
-        <div class="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-          <div>
+        <div class="container-shell">
+          <div class="max-w-3xl">
             <SectionHeading
               eyebrow="Menu"
               eyebrowKey="menu.eyebrow"
@@ -411,19 +368,12 @@ const schema = {
               copy="Choose from Solstice, Midsummer, and Royal Blue omakase courses, or settle into handcrafted rolls and chef’s plates from the à la carte menu."
               copyKey="menu.copy"
             />
-            <div class="mt-8 space-y-4 text-ivory/82">
-              <p><span class="text-champagne">Solstice</span> $89++</p>
-              <p><span class="text-champagne">Midsummer</span> $129++</p>
-              <p><span class="text-champagne">Royal Blue</span> $189++</p>
-            </div>
-            <a class="btn-primary mt-8" href="/menu.pdf" target="_blank" rel="noreferrer" data-i18n="menu.open">Open Menu</a>
           </div>
-          <div class="grid gap-4 md:grid-cols-2">
-            {menus.map(([titleKey, title, copyKey, copy]) => (
-              <article class="border border-white/10 bg-charcoal p-7">
-                <p class="eyebrow" data-i18n={titleKey}>{title}</p>
-                <p class="mt-4 text-sm leading-7 text-mist" data-i18n={copyKey}>{copy}</p>
-              </article>
+          <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {menuImages.map((image, index) => (
+              <figure class:list={['border border-white/10 bg-charcoal/70 p-2', index === 0 && 'md:col-span-2 xl:col-span-1']}>
+                <img class="h-auto w-full" src={image.src} alt={image.alt} loading="lazy" />
+              </figure>
             ))}
           </div>
         </div>
@@ -460,7 +410,7 @@ const schema = {
           />
           <div class="mt-12 grid auto-rows-[220px] grid-cols-2 gap-3 md:auto-rows-[260px] md:grid-cols-4">
             {gallery.map((src, index) => (
-              <div class:list={['media-frame', index === 0 && 'md:col-span-2 md:row-span-2', index === 5 && 'md:col-span-2']}>
+              <div class:list={['media-frame', index === 0 && 'md:col-span-2 md:row-span-2', index === 3 && 'md:col-span-2', index === 8 && 'md:col-span-2']}>
                 <img src={src} alt={`Kairo Omakase gallery image ${index + 1}`} loading="lazy" />
               </div>
             ))}
