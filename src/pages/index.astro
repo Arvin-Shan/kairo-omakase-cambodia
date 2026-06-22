@@ -19,45 +19,6 @@ const restaurant = {
   facebook: 'https://www.facebook.com/profile.php?id=61558671912829'
 };
 
-const dishes = [
-  {
-    name: 'Mako Garei',
-    image: '/images/dish-01.webp',
-    copy: 'A rare seasonal flatfish prepared with the quiet precision of the chef counter.',
-    copyKey: 'dish.mako.copy'
-  },
-  {
-    name: 'Managatsuo',
-    image: '/images/dish-02.webp',
-    copy: 'Silken white fish, balanced with restrained seasoning and a clean ocean finish.',
-    copyKey: 'dish.managatsuo.copy'
-  },
-  {
-    name: 'Shinko',
-    image: '/images/dish-03.webp',
-    copy: 'An early-season delicacy served as a fleeting expression of summer.',
-    copyKey: 'dish.shinko.copy'
-  },
-  {
-    name: 'Hamaguri',
-    image: '/images/dish-04.webp',
-    copy: 'Sweet clam layered with warmth, umami, and subtle coastal depth.',
-    copyKey: 'dish.hamaguri.copy'
-  },
-  {
-    name: 'Tobiuo',
-    image: '/images/dish-05.webp',
-    copy: 'Flying fish with a bright profile, shaped for a crisp and memorable bite.',
-    copyKey: 'dish.tobiuo.copy'
-  },
-  {
-    name: 'Mehikari',
-    image: '/images/dish-06.webp',
-    copy: 'A delicate seasonal find, finished to highlight texture and aroma.',
-    copyKey: 'dish.mehikari.copy'
-  }
-];
-
 const menus = [
   ['menu.lunch.title', 'Lunch', 'menu.lunch.copy', 'Chef-led sessions at 12:30PM and 2:30PM, with a lighter omakase rhythm for the afternoon.'],
   ['menu.dinner.title', 'Dinner', 'menu.dinner.copy', 'An intimate evening progression with seasonal seafood, warm plates, and focused counter service.'],
@@ -90,15 +51,6 @@ const translations = {
     'about.eyebrow': 'About',
     'about.title': 'A modern omakase house guided by the season.',
     'about.copy': 'Kairo Omakase Cambodia brings Japanese dining into a polished Phnom Penh setting, built around sushi, chef’s plates, rare seafood, sake, cocktails, and private dining.',
-    'signature.eyebrow': 'Signature Dishes',
-    'signature.title': 'Rare seasonal finds, served with restraint.',
-    'signature.copy': 'This summer menu moves through the ocean with ingredients such as Mako Garei, Managatsuo, Shinko, Hamaguri, Tobiuo, and Mehikari.',
-    'dish.mako.copy': 'A rare seasonal flatfish prepared with the quiet precision of the chef counter.',
-    'dish.managatsuo.copy': 'Silken white fish, balanced with restrained seasoning and a clean ocean finish.',
-    'dish.shinko.copy': 'An early-season delicacy served as a fleeting expression of summer.',
-    'dish.hamaguri.copy': 'Sweet clam layered with warmth, umami, and subtle coastal depth.',
-    'dish.tobiuo.copy': 'Flying fish with a bright profile, shaped for a crisp and memorable bite.',
-    'dish.mehikari.copy': 'A delicate seasonal find, finished to highlight texture and aroma.',
     'menu.eyebrow': 'Menu',
     'menu.title': 'Omakase courses and à la carte plates.',
     'menu.copy': 'Choose from Solstice, Midsummer, and Royal Blue omakase courses, or settle into handcrafted rolls and chef’s plates from the à la carte menu.',
@@ -147,15 +99,6 @@ const translations = {
     'about.eyebrow': 'អំពី',
     'about.title': 'ផ្ទះអូម៉ាកាសេសម័យទំនើប ដែលដឹកនាំដោយរដូវកាល។',
     'about.copy': 'Kairo Omakase Cambodia នាំយកបទពិសោធន៍អាហារជប៉ុនមកក្នុងបរិយាកាសប្រណីតនៅភ្នំពេញ ដោយផ្អែកលើស៊ូស៊ី ម្ហូបពីមេចុងភៅ អាហារសមុទ្រកម្រ សាកេ កុកតែល និងបន្ទប់អាហារឯកជន។',
-    'signature.eyebrow': 'ម្ហូបពិសេស',
-    'signature.title': 'គ្រឿងផ្សំតាមរដូវកម្រ បម្រើដោយភាពសាមញ្ញប្រណីត។',
-    'signature.copy': 'ម៉ឺនុយរដូវក្តៅនេះនាំអ្នកឆ្លងកាត់រសជាតិសមុទ្រ ជាមួយ Mako Garei, Managatsuo, Shinko, Hamaguri, Tobiuo និង Mehikari។',
-    'dish.mako.copy': 'ត្រីសំប៉ែតតាមរដូវកម្រ ត្រូវបានរៀបចំដោយភាពម៉ត់ចត់នៅមុខខោនទ័រមេចុងភៅ។',
-    'dish.managatsuo.copy': 'ត្រីសសាច់ទន់ មានតុល្យភាពជាមួយរសជាតិស្អាត និងក្លិនសមុទ្រស្រស់។',
-    'dish.shinko.copy': 'រសជាតិកម្រដើមរដូវ ដែលបង្ហាញភាពខ្លីនៃរដូវក្តៅ។',
-    'dish.hamaguri.copy': 'ខ្យងផ្អែម មានអ៊ូម៉ាមិ និងជម្រៅរសជាតិសមុទ្រយ៉ាងស្រាល។',
-    'dish.tobiuo.copy': 'ត្រីហោះមានរសជាតិភ្លឺស្រស់ រៀបចំឱ្យបានមួយម៉ាត់ដែលចងចាំបាន។',
-    'dish.mehikari.copy': 'គ្រឿងផ្សំតាមរដូវដ៏ទន់ភ្លន់ បញ្ចប់ដោយបង្ហាញវាយនភាព និងក្លិនឈ្ងុយ។',
     'menu.eyebrow': 'ម៉ឺនុយ',
     'menu.title': 'ឈុតអូម៉ាកាសេ និងម្ហូប à la carte។',
     'menu.copy': 'ជ្រើសរើស Solstice, Midsummer និង Royal Blue omakase ឬរីករាយជាមួយរ៉ូលធ្វើដោយដៃ និងម្ហូបពីមេចុងភៅ។',
@@ -204,15 +147,6 @@ const translations = {
     'about.eyebrow': '紹介',
     'about.title': '季節に導かれる、現代的なおまかせの一軒。',
     'about.copy': 'Kairo Omakase Cambodia は、寿司、シェフズプレート、希少な魚介、酒、カクテル、個室ダイニングを軸に、洗練された日本料理体験をプノンペンで提供します。',
-    'signature.eyebrow': 'シグネチャー',
-    'signature.title': '希少な旬の食材を、端正に。',
-    'signature.copy': '夏のメニューは、マコガレイ、マナガツオ、シンコ、ハマグリ、トビウオ、メヒカリなど、海の旬を巡ります。',
-    'dish.mako.copy': '希少な旬のカレイを、カウンターならではの静かな精度で仕立てます。',
-    'dish.managatsuo.copy': 'なめらかな白身に、控えめな味付けと澄んだ海の余韻を重ねます。',
-    'dish.shinko.copy': '初夏だけの繊細な味わいを、一瞬の季節感として表現します。',
-    'dish.hamaguri.copy': '甘みのある蛤に、温かみ、旨味、穏やかな磯の深みを添えます。',
-    'dish.tobiuo.copy': '明るい味わいのトビウオを、記憶に残る一貫へ。',
-    'dish.mehikari.copy': '繊細な旬の魚を、食感と香りが際立つように仕上げます。',
     'menu.eyebrow': 'メニュー',
     'menu.title': 'おまかせコースとアラカルト。',
     'menu.copy': 'Solstice、Midsummer、Royal Blue のおまかせコースに加え、手仕事のロールやシェフズプレートもお楽しみいただけます。',
@@ -261,15 +195,6 @@ const translations = {
     'about.eyebrow': '關於',
     'about.title': '由季節引領的當代 Omakase 餐廳。',
     'about.copy': 'Kairo Omakase Cambodia 將日式餐飲帶入金邊的精緻空間，以壽司、主廚料理、珍稀海鮮、清酒、雞尾酒與私人包廂為核心。',
-    'signature.eyebrow': '招牌菜',
-    'signature.title': '珍稀時令食材，克制而優雅地呈現。',
-    'signature.copy': '夏季菜單以海洋為主線，呈現 Mako Garei、Managatsuo、Shinko、Hamaguri、Tobiuo 與 Mehikari 等食材。',
-    'dish.mako.copy': '珍稀時令比目魚，以主廚吧台的精準與安靜節奏呈現。',
-    'dish.managatsuo.copy': '細緻白身魚，搭配克制調味與清澈海味收結。',
-    'dish.shinko.copy': '初季限定的細膩滋味，捕捉夏季稍縱即逝的風味。',
-    'dish.hamaguri.copy': '鮮甜蛤蜊，層疊溫潤、旨味與細緻海岸氣息。',
-    'dish.tobiuo.copy': '飛魚帶有明亮風味，被塑造成清爽而難忘的一口。',
-    'dish.mehikari.copy': '細緻的時令魚種，以口感與香氣作為收束。',
     'menu.eyebrow': '菜單',
     'menu.title': 'Omakase 套餐與單點料理。',
     'menu.copy': '可選 Solstice、Midsummer 與 Royal Blue Omakase 套餐，也可品嚐手作卷物與主廚料理。',
@@ -318,15 +243,6 @@ const translations = {
     'about.eyebrow': '소개',
     'about.title': '계절이 이끄는 현대적인 오마카세 하우스.',
     'about.copy': 'Kairo Omakase Cambodia는 스시, 셰프 플레이트, 희귀 해산물, 사케, 칵테일, 프라이빗 다이닝을 중심으로 프놈펜에서 세련된 일본 다이닝을 선보입니다.',
-    'signature.eyebrow': '대표 메뉴',
-    'signature.title': '희귀한 제철 식재료를 절제된 방식으로.',
-    'signature.copy': '이번 여름 메뉴는 Mako Garei, Managatsuo, Shinko, Hamaguri, Tobiuo, Mehikari 등 바다의 계절을 따라갑니다.',
-    'dish.mako.copy': '희귀한 제철 가자미를 셰프 카운터의 정교한 손길로 준비합니다.',
-    'dish.managatsuo.copy': '부드러운 흰살 생선에 절제된 양념과 맑은 바다의 여운을 더합니다.',
-    'dish.shinko.copy': '초여름의 섬세한 맛을 짧고 선명한 계절감으로 표현합니다.',
-    'dish.hamaguri.copy': '달큰한 조개에 따뜻함, 감칠맛, 은은한 바다의 깊이를 겹칩니다.',
-    'dish.tobiuo.copy': '밝은 풍미의 날치를 산뜻하고 기억에 남는 한 점으로 완성합니다.',
-    'dish.mehikari.copy': '섬세한 제철 생선을 식감과 향이 살아나도록 마무리합니다.',
     'menu.eyebrow': '메뉴',
     'menu.title': '오마카세 코스와 아라카르트.',
     'menu.copy': 'Solstice, Midsummer, Royal Blue 오마카세 코스와 함께 수제 롤, 셰프 플레이트를 즐길 수 있습니다.',
@@ -483,32 +399,6 @@ const schema = {
       </section>
 
       <div class="gold-line"></div>
-
-      <section class="section-pad bg-charcoal">
-        <div class="container-shell">
-          <SectionHeading
-            eyebrow="Signature Dishes"
-            eyebrowKey="signature.eyebrow"
-            title="Rare seasonal finds, served with restraint."
-            titleKey="signature.title"
-            copy="This summer menu moves through the ocean with ingredients such as Mako Garei, Managatsuo, Shinko, Hamaguri, Tobiuo, and Mehikari."
-            copyKey="signature.copy"
-          />
-          <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {dishes.map((dish) => (
-              <article class="group border border-white/10 bg-ink">
-                <div class="aspect-[4/5] overflow-hidden">
-                  <img class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]" src={dish.image} alt={dish.name} loading="lazy" />
-                </div>
-                <div class="p-6">
-                  <h3 class="font-display text-3xl text-ivory">{dish.name}</h3>
-                  <p class="mt-3 text-sm leading-7 text-mist" data-i18n={dish.copyKey}>{dish.copy}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section id="menu" class="section-pad bg-ink">
         <div class="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
