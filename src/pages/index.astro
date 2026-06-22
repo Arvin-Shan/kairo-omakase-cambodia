@@ -12,7 +12,6 @@ const restaurant = {
   slogan: 'Contemporary Japanese Omakase in Phnom Penh',
   phone: '+855 88 209 0909',
   phoneHref: 'tel:+855882090909',
-  whatsapp: 'https://wa.me/855882090909',
   email: 'kairoomakase.kh@gmail.com',
   address: '#48 Street 306, Boeng Keng Kang, Phnom Penh, Cambodia',
   instagram: 'https://www.instagram.com/kairoomakase.kh',
@@ -24,7 +23,8 @@ const menuImages = [
   { src: '/images/menu-notion-02.webp', alt: 'Kairo Omakase Solstice course menu' },
   { src: '/images/menu-notion-03.webp', alt: 'Kairo Omakase Midsummer course menu' },
   { src: '/images/menu-notion-04.webp', alt: 'Kairo Omakase Royal Blue course menu' },
-  { src: '/images/menu-notion-05.webp', alt: 'Kairo Omakase seasonal course menu' }
+  { src: '/images/menu-notion-05.webp', alt: 'Kairo Omakase seasonal course menu' },
+  { src: '/images/menu-notion-06.png', alt: 'Kairo Omakase Ocean Path course menu' }
 ];
 
 const gallery = [
@@ -35,7 +35,6 @@ const gallery = [
   '/images/gallery-notion-05.webp',
   '/images/gallery-notion-06.webp',
   '/images/gallery-notion-07.webp',
-  '/images/gallery-notion-08.webp',
   '/images/gallery-notion-09.webp'
 ];
 
@@ -64,7 +63,6 @@ const translations = {
     'gallery.title': 'Seasonal plates shaped by the sea.',
     'location.eyebrow': 'Location',
     'location.title': 'In the heart of Boeng Keng Kang.',
-    'location.whatsapp': 'WhatsApp Reservation',
     'hours.eyebrow': 'Opening Hours',
     'hours.title': 'Open every day for lunch and dinner.',
     'hours.lunch': 'Lunch Session',
@@ -76,6 +74,7 @@ const translations = {
     'footer.contact': 'Contact',
     'footer.social': 'Social',
     'footer.rights': '© 2026 Kairo Omakase Cambodia. All rights reserved.',
+    'footer.credit': 'Design and production by',
     'mobile.call': 'Call',
     'mobile.map': 'Map'
   },
@@ -103,7 +102,6 @@ const translations = {
     'gallery.title': 'ចានម្ហូបតាមរដូវ ដែលត្រូវបានបង្កើតពីសមុទ្រ។',
     'location.eyebrow': 'ទីតាំង',
     'location.title': 'នៅចំកណ្តាលបឹងកេងកង។',
-    'location.whatsapp': 'កក់តាម WhatsApp',
     'hours.eyebrow': 'ម៉ោងបើក',
     'hours.title': 'បើករៀងរាល់ថ្ងៃ សម្រាប់អាហារថ្ងៃត្រង់ និងល្ងាច។',
     'hours.lunch': 'សម័យអាហារថ្ងៃត្រង់',
@@ -115,6 +113,7 @@ const translations = {
     'footer.contact': 'ទំនាក់ទំនង',
     'footer.social': 'បណ្តាញសង្គម',
     'footer.rights': '© 2026 Kairo Omakase Cambodia។ រក្សាសិទ្ធិគ្រប់យ៉ាង។',
+    'footer.credit': 'រចនា និងផលិតដោយ',
     'mobile.call': 'ហៅ',
     'mobile.map': 'ផែនទី'
   },
@@ -142,7 +141,6 @@ const translations = {
     'gallery.title': '海から生まれる、季節の一皿。',
     'location.eyebrow': 'アクセス',
     'location.title': 'ボンケンコン中心部にて。',
-    'location.whatsapp': 'WhatsApp 予約',
     'hours.eyebrow': '営業時間',
     'hours.title': 'ランチとディナーを毎日営業。',
     'hours.lunch': 'ランチ',
@@ -154,6 +152,7 @@ const translations = {
     'footer.contact': '連絡先',
     'footer.social': 'ソーシャル',
     'footer.rights': '© 2026 Kairo Omakase Cambodia. All rights reserved.',
+    'footer.credit': 'デザイン・制作',
     'mobile.call': '電話',
     'mobile.map': '地図'
   },
@@ -181,7 +180,6 @@ const translations = {
     'gallery.title': '由海洋塑造的時令料理。',
     'location.eyebrow': '位置',
     'location.title': '位於 Boeng Keng Kang 核心地段。',
-    'location.whatsapp': 'WhatsApp 預訂',
     'hours.eyebrow': '營業時間',
     'hours.title': '每日供應午餐與晚餐。',
     'hours.lunch': '午餐場次',
@@ -193,6 +191,7 @@ const translations = {
     'footer.contact': '聯絡方式',
     'footer.social': '社群媒體',
     'footer.rights': '© 2026 Kairo Omakase Cambodia。保留所有權利。',
+    'footer.credit': '設計與製作',
     'mobile.call': '電話',
     'mobile.map': '地圖'
   },
@@ -220,7 +219,6 @@ const translations = {
     'gallery.title': '바다가 빚어낸 제철 플레이트.',
     'location.eyebrow': '위치',
     'location.title': 'Boeng Keng Kang 중심에 위치합니다.',
-    'location.whatsapp': 'WhatsApp 예약',
     'hours.eyebrow': '영업시간',
     'hours.title': '매일 런치와 디너 운영.',
     'hours.lunch': '런치 세션',
@@ -232,6 +230,7 @@ const translations = {
     'footer.contact': '연락처',
     'footer.social': '소셜 미디어',
     'footer.rights': '© 2026 Kairo Omakase Cambodia. All rights reserved.',
+    'footer.credit': '디자인 및 제작',
     'mobile.call': '전화',
     'mobile.map': '지도'
   }
@@ -370,10 +369,10 @@ const schema = {
             />
           </div>
           <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {menuImages.map((image, index) => (
-              <figure class:list={['border border-white/10 bg-charcoal/70 p-2', index === 0 && 'md:col-span-2 xl:col-span-1']}>
-                <img class="h-auto w-full" src={image.src} alt={image.alt} loading="lazy" />
-              </figure>
+            {menuImages.map((image) => (
+              <button class="menu-preview-card lightbox-trigger border border-white/10 bg-charcoal/70 p-2" type="button" data-lightbox-src={image.src} data-lightbox-alt={image.alt} aria-label={`Preview ${image.alt}`}>
+                <img src={image.src} alt={image.alt} loading="lazy" />
+              </button>
             ))}
           </div>
         </div>
@@ -394,7 +393,7 @@ const schema = {
               copy="The private room welcomes 8-10 guests, while the upper floor is suited to elegant group dining and special celebrations."
               copyKey="events.copy"
             />
-            <a class="btn-secondary mt-8" href={`mailto:${restaurant.email}?subject=Private%20Dining%20Enquiry`} data-i18n="events.enquire">Enquire Now</a>
+            <a class="btn-secondary mt-8" href={telegramUrl} target="_blank" rel="noreferrer" data-i18n="events.enquire">Enquire Now</a>
           </div>
         </div>
       </section>
@@ -410,9 +409,9 @@ const schema = {
           />
           <div class="mt-12 grid auto-rows-[220px] grid-cols-2 gap-3 md:auto-rows-[260px] md:grid-cols-4">
             {gallery.map((src, index) => (
-              <div class:list={['media-frame', index === 0 && 'md:col-span-2 md:row-span-2', index === 3 && 'md:col-span-2', index === 8 && 'md:col-span-2']}>
+              <button class="media-frame lightbox-trigger" type="button" data-lightbox-src={src} data-lightbox-alt={`Kairo Omakase gallery image ${index + 1}`} aria-label={`Preview Kairo Omakase gallery image ${index + 1}`}>
                 <img src={src} alt={`Kairo Omakase gallery image ${index + 1}`} loading="lazy" />
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -430,7 +429,6 @@ const schema = {
             />
             <div class="mt-8 space-y-4 text-sm leading-7 text-ivory/78">
               <a class="block hover:text-champagne" href={restaurant.phoneHref}>{restaurant.phone}</a>
-              <a class="block hover:text-champagne" href={restaurant.whatsapp} target="_blank" rel="noreferrer" data-i18n="location.whatsapp">WhatsApp Reservation</a>
               <a class="block hover:text-champagne" href={restaurant.instagram} target="_blank" rel="noreferrer">Instagram @kairoomakase.kh</a>
               <a class="block hover:text-champagne" href={restaurant.facebook} target="_blank" rel="noreferrer">Facebook</a>
             </div>
@@ -471,9 +469,19 @@ const schema = {
     </main>
     <Footer />
     <MobileActions />
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+      <button class="lightbox__backdrop" type="button" aria-label="Close preview"></button>
+      <div class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Image preview">
+        <button class="lightbox__close" type="button" aria-label="Close preview">Close</button>
+        <img id="lightbox-image" src="" alt="" />
+      </div>
+    </div>
     <script define:vars={{ translations }}>
       const selector = document.getElementById('language-select');
       const savedLanguage = localStorage.getItem('kairo-language') || 'en';
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightbox-image');
+      const lightboxCloseControls = document.querySelectorAll('.lightbox__backdrop, .lightbox__close');
 
       function applyLanguage(language) {
         const dictionary = translations[language] || translations.en;
@@ -494,6 +502,32 @@ const schema = {
           applyLanguage(event.target.value);
         });
       }
+
+      function closeLightbox() {
+        if (!lightbox || !lightboxImage) return;
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImage.removeAttribute('src');
+        lightboxImage.alt = '';
+        document.body.classList.remove('is-lightbox-open');
+      }
+
+      document.querySelectorAll('.lightbox-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          if (!lightbox || !lightboxImage) return;
+          const src = trigger.getAttribute('data-lightbox-src');
+          const alt = trigger.getAttribute('data-lightbox-alt') || '';
+          if (!src) return;
+          lightboxImage.src = src;
+          lightboxImage.alt = alt;
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('is-lightbox-open');
+        });
+      });
+
+      lightboxCloseControls.forEach((control) => control.addEventListener('click', closeLightbox));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeLightbox();
+      });
     </script>
   </body>
 </html>
